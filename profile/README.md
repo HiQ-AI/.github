@@ -68,6 +68,36 @@ HiQ Cortex 是基于多智能体架构的 AI 原生数据智能平台，为 LCA 
 
 ---
 
+## Open-Source Agent Tools | 开源工具矩阵
+
+| Layer / 层级 | Tool / 工具 | Use it to / 用途 |
+| --- | --- | --- |
+| Agent operations / 通用 Agent 运维 | [Fixer](https://github.com/HiQ-AI/fixer) | Claim tasks and hand off results / 认领任务、交接成果 |
+| | [Merc](https://github.com/HiQ-AI/merc) | Manage local CLI sessions and a shared message board / 调度本地终端会话、共享消息 |
+| | [Comms](https://github.com/HiQ-AI/comms) | Wake agents on matching IM events / 收到指定即时消息时唤醒 Agent |
+| | [Handler](https://github.com/HiQ-AI/handler) | Query databases and request temporary access or change approval / 查询数据库、申请临时权限或变更审批 |
+| | [Cortex CLI](https://github.com/HiQ-AI/cortex-cli) | Install and upgrade tools, check identities / 安装升级工具、检查身份配置 |
+| Domain data / 领域数据 | [Tinker](https://github.com/HiQ-AI/tinker) | Edit and validate LCA datasets in HiQ Editor / 编辑、校验 LCA 数据集 |
+| | [Environmental Data](https://github.com/HiQ-AI/environmental-data) | Search background datasets and published EPDs / 检索背景数据集与已发布的环境产品声明 |
+| | [Agent Skills](https://github.com/HiQ-AI/agent-skills) | Give agents reusable workflows / 为 Agent 提供可复用的工作流程 |
+| | [Plugins](https://github.com/HiQ-AI/plugins) | Install packaged agent capabilities / 安装打包好的 Agent 扩展 |
+
+### Example workflow | 协作示例
+
+```mermaid
+flowchart LR
+    A["Controller / 主控"] --> B["Cortex CLI: install and check tools"]
+    B --> C["Controller ready / 主控就绪"]
+    C --> M["Merc: local workers and message board"]
+    D["Comms: watch IM"] -->|wake| C
+    C --> F["Fixer: claim and hand off tasks"]
+    C --> H["Handler: request database access"]
+    C --> E["Environmental Data: find datasets"]
+    C --> T["Tinker: edit drafts"]
+```
+
+---
+
 ## Downloads | 下载
 
 ### Cortex Desktop
